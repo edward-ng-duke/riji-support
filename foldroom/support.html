@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090b0f">
+  <meta name="description" content="折间 iPhone 使用支持。用杯子示例开始建模，了解多角度拍摄、模型导入导出、展台照、相机权限、草稿找回和联系方式。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>折间 · 使用支持</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #090b0f;
+      --panel: #161920;
+      --text: #f7f9fc;
+      --body: #d4d9e2;
+      --hint: #afb8c5;
+      --green: #c9f56b;
+      --line: #353b46;
+      font: -apple-system-body;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--body);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.78;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+    a { color: var(--green); text-underline-offset: .22em; text-decoration-thickness: .06em }
+    a:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .wrap {
+      max-width: 48rem;
+      margin-inline: auto;
+      padding: 0 1.25rem 2rem;
+      padding-block: env(safe-area-inset-top) max(2rem, env(safe-area-inset-bottom));
+      padding-left: max(1.25rem, env(safe-area-inset-left));
+      padding-right: max(1.25rem, env(safe-area-inset-right));
+    }
+    header, nav, .brand { display: flex; align-items: center; flex-wrap: wrap }
+    header { justify-content: space-between; gap: .25rem 1rem; padding-block: .8rem; border-bottom: 1px solid var(--line) }
+    .brand { font-size: 1.18rem; font-weight: 750; color: var(--text); gap: .66rem }
+    .mark { position: relative; display: inline-block; width: 1.45em; height: 1.45em }
+    .mark::before, .mark::after {
+      content: "";
+      position: absolute;
+      border: .105em solid var(--green);
+      border-radius: .12em;
+      transform: skewY(-13deg);
+      width: .73em;
+      height: .78em;
+      left: 0;
+      top: .13em;
+    }
+    .mark::after { left: .51em; top: .38em; background: var(--ink) }
+    nav { gap: .2rem 1.15rem; font-size: .91rem }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--body); text-decoration: none }
+    nav [aria-current] { color: var(--green); box-shadow: inset 0 -2px var(--green); font-weight: 650 }
+    main { counter-reset: block }
+    .hero { padding-block: clamp(2rem, 7vw, 4rem) 1.65rem }
+    .eyebrow, .date { color: var(--green); font-size: .9rem; font-weight: 600; margin: 0 0 .75rem }
+    h1, h2, h3, strong, summary { color: var(--text) }
+    h1, h2, h3 { text-wrap: balance; letter-spacing: -.02em }
+    h1 { margin: 0; line-height: 1.22; font-size: clamp(2.25rem, 8.8vw, 3.25rem) }
+    .lead { font-size: 1.12rem; line-height: 1.65; margin: 1rem 0 0; max-width: 34em }
+    p, ul, ol { margin: .65rem 0 0 }
+    li + li { margin-top: .55rem }
+    ul, ol { padding-left: 1.5em }
+    li::marker { color: var(--green); font-weight: 700 }
+    h2 { margin: 0 0 .8rem; font-size: 1.37rem; line-height: 1.45 }
+    .panel { padding: clamp(1rem, 4vw, 1.55rem); border-radius: 1.15rem; background: var(--panel); border: 1px solid var(--line) }
+    .panel h2 { color: var(--green) }
+    .panel strong { font-weight: 650 }
+    section.chapter { padding-block: 1.7rem 1.85rem; border-bottom: 1px solid var(--line) }
+    .chapter h2 { display: flex; align-items: baseline; gap: .72rem }
+    .chapter h2::before {
+      counter-increment: block;
+      content: counter(block, decimal-leading-zero);
+      font-size: .81rem;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .06em;
+    }
+    details + details { border-top: 1px solid var(--line) }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75em;
+      min-height: 48px;
+      padding: .9rem 0;
+      cursor: pointer;
+      list-style: none;
+      font-size: 1.04rem;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+    summary::-webkit-details-marker { display: none }
+    summary::after {
+      content: "";
+      flex: 0 0 .48em;
+      width: .48em;
+      height: .48em;
+      border-right: .13em solid var(--green);
+      border-bottom: .13em solid var(--green);
+      margin-right: .4rem;
+      transform: rotate(45deg);
+    }
+    details[open] summary::after { transform: rotate(225deg) }
+    details[open] { padding-bottom: 1rem }
+    details p:first-of-type { margin-top: 0 }
+    .mail { display: inline-block; max-width: 100%; min-height: 44px; padding-block: .55rem; font-weight: 600; user-select: text; -webkit-user-select: text }
+    .note { font-size: .92rem; color: var(--hint) }
+    footer { padding-top: 1.5rem; font-size: .87rem; color: var(--hint); line-height: 1.65 }
+    @media (max-width: 375px) {
+      .wrap { padding-inline: 1rem }
+      nav { gap: 0 .85rem }
+    }
+    @media (forced-colors: active) {
+      nav [aria-current] { border-bottom: 2px solid LinkText }
+      summary::after { border-color: LinkText }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true"></span>折间</div>
+      <nav aria-label="折间帮助">
+        <a href="support.html" aria-current="page">使用支持</a>
+        <a href="privacy.html">隐私政策</a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <p class="eyebrow">折间 · iPhone</p>
+        <h1>使用支持</h1>
+        <p class="lead">想先看到一个能转动的模型？用内置的 16 张杯子示例图就能试。无需注册，也不用打开相机。</p>
+      </div>
+      <section class="panel" aria-labelledby="quick">
+        <h2 id="quick">把第一个杯子放上展台</h2>
+        <ol>
+          <li>轻点底部的「创建」，选择「用多角度照片建模」。</li>
+          <li>在空白草稿中点「使用杯子示例（合成视图）」，等 16 张图载入后点「开始建模」。请保持折间在前台。</li>
+          <li>点「查看模型」，左右拖动看看杯把。满意后点「使用模型」，也可选「只保存，返回展台」。</li>
+        </ol>
+        <p class="note">已有照片草稿时，先完成当前作品。应用内直接拍摄的照片只在草稿里，删除前请确认不再需要。</p>
+      </section>
+      <section class="chapter" aria-labelledby="stage">
+        <h2 id="stage">观看与拍照</h2>
+        <details open>
+          <summary>如何换角色、转动和拍照？</summary>
+          <p>点「换角色」，选葵、日向或雪，轻点「使用角色」确认。试试在「动作」中选「挥手」。自建或导入的静态模型在同一位置显示「摆放」。</p>
+          <p>左右拖动旋转，上下拖动调整远近，双指缩放。轻点画面可隐藏或显示工具栏。点底部中央快门，预览展台照，再点「保存或分享」。展台照由画面直接生成，无需打开相机。</p>
+        </details>
+        <details>
+          <summary>画面拖不动，或找不到模型怎么办？</summary>
+          <p>若右下角显示「已锁定」，点开后选「解除机位锁定」。用右下角菜单的「视角回正」恢复默认角度和远近。手动调整高度可以打开「动作」或「摆放」。</p>
+        </details>
+        <details>
+          <summary>眼睛追踪没有反应，怎样恢复？</summary>
+          <p>打开「设置」→「观看」→「眼睛追踪」，按提示允许相机访问。让面部正对前置镜头，在光线均匀处缓慢左右移动头部。若方向相反，展开「高级观看设置」调整「左右方向反了」。</p>
+          <p>进入角色库、创建、展台照预览、存储管理或切到后台时，追踪会暂停。拒绝过权限可在 iPhone 的系统设置中为折间重新允许相机。仅想用手势观看，关闭「眼睛追踪」即可。</p>
+        </details>
+        <details>
+          <summary>折叠后画面有接缝，怎样对齐？</summary>
+          <p>支持自动感知的设备需要兼容的铰链和 iOS 27.1 或更新版本。可先让下半屏平放，打开约 90°，从折痕正前方约 40 厘米处向下看约 35°。</p>
+          <p>在「设置」→「观看」→「姿态与投影」中核对折痕方向和角度。关闭眼睛追踪后，折叠布局提供「对齐观看位置」。拖动画面，直到圆环看起来正圆、跨折痕的斜线笔直，轻点完成。</p>
+          <p>普通 iPhone 使用单屏展台即可。如果误开了「手动设置折叠」，在同一面板中关闭。若在半折时看到倒置的亮图，可在「设置」→「画面」中关闭实验性的「镜面悬浮」。</p>
+        </details>
+      </section>
+      <section class="chapter" aria-labelledby="photos">
+        <h2 id="photos">从照片建模</h2>
+        <details open>
+          <summary>我该转动物件，还是绕着它拍？</summary>
+          <p><strong>固定转台</strong>适合背景干净、轮廓清楚的物体。固定机位，水平拍摄，保持焦距和画幅一致。选与物体反差明显的纯色背景。从上方看，让物体逆时针等角度转一整圈，按顺序拍 8–64 张，建议 16–24 张。结果是彩色 OBJ，内凹处可能被填平。</p>
+          <p><strong>环绕拍摄</strong>适合有丰富表面细节的静物。物体不动，人绕它拍 2–3 圈，先平拍再斜俯拍，相邻照片重叠约七成。至少 8 张，通常建议 30–100 张，以设备上显示的数量限制为准。结果是 USDZ。设备不支持系统摄影测量时，仅提供固定转台。</p>
+          <p>两种方式都用同一件静物的多角度照片。仅有一两张照片时可以先存草稿，补拍后再建模。当前不提供少量人像或单张插画生成角色的功能。</p>
+        </details>
+        <details>
+          <summary>选了照片，为什么还不能开始？</summary>
+          <p>请看草稿中实际保存的张数，重复或无法读取的文件会跳过。每张照片上限为 48 MB，可使用 JPEG、PNG、HEIC 或 HEIF。若原图在云端，先将它下载到设备上。</p>
+          <p>相册按点选顺序加入，文件按文件名排列。点缩略图后可前移、后移，在旁边的更多菜单中可以替换、移除或反转全部顺序。环绕拍摄另有设备支持的尺寸和数量限制。</p>
+        </details>
+        <details>
+          <summary>轮廓破碎、缺面或拍摄顺序有误怎么办？</summary>
+          <p>尽量使用柔和的光，避开透明、反光表面和晃动的物体。固定转台需要相同步幅和稳定的中心位置。环绕拍摄时，缺面处应多拍几张与相邻角度重叠的照片。</p>
+          <p>在创建结果页点「补拍或调整照片」。若有橙色标记，优先检查未匹配的照片。重新建模成功会保留两个版本。确认「使用模型」或「只保存，返回展台」后会清理对应的照片草稿，需调整时请先返回创建页。</p>
+        </details>
+        <details>
+          <summary>处理中断或草稿打不开怎么办？</summary>
+          <p>保持应用在前台，可关闭创建面板，到底部「进度」查看任务。重新进入时，通过「创建」→「继续照片草稿」检查已保存的照片。如提示空间不足，先释放设备存储空间，再重试。</p>
+          <p>读不到草稿时，先解锁设备并点「重新读取草稿」。仍失败时，可试「找回草稿照片」。此操作会尝试从可读取的照片重建草稿，请重新选择拍摄方式并核对顺序。</p>
+        </details>
+      </section>
+      <section class="chapter" aria-labelledby="models">
+        <h2 id="models">文件与存储</h2>
+        <details>
+          <summary>导入哪些文件，怎样保留颜色？</summary>
+          <p>在「创建」→「导入 3D 文件」中，每次选一个静态模型。单个文件不超过 64 MB，整组不超过 96 MB，模型不超过 20 万个三角面。贴图或材质过多也可能超出设备限制。</p>
+          <ul>
+            <li><strong>USDZ</strong> 请用包含所需贴图的完整文件。</li>
+            <li><strong>GLB</strong> 请用未压缩的 GLB 2.0 三角网格，内嵌 PNG 或 JPEG 贴图。先将骨骼姿态和形态键烘焙为静态网格。</li>
+            <li><strong>OBJ</strong> 请一起选中对应的 MTL、PNG 或 JPEG 文件，最多 40 个附属文件。保持文件名与材质中的引用一致。</li>
+          </ul>
+        </details>
+        <details open>
+          <summary>如何备份模型、换机或重新导入？</summary>
+          <p>在「换角色」→「我的」中长按模型，选择导出，保存到你指定的位置。多文件模型会打包成 ZIP。请先在「文件」中解压，再通过「导入 3D 文件」同时选取模型和相关文件。</p>
+          <p><strong>换机或删除折间前，请先导出并检查文件。</strong>个人模型和照片草稿已排除在系统备份之外。模型导出不含草稿照片。需要保留拍摄原图时，请先使用系统相机拍摄，再从相册选择。内置角色可拍照，不提供模型文件导出。</p>
+        </details>
+        <details>
+          <summary>清理草稿会删掉成品吗？</summary>
+          <p>不会。「更多」→「存储管理」可分别删除草稿、管理已保存模型或清空最近使用记录。清理草稿不会删除相册或文件中的原图。要删除个人模型，在「我的」中长按并选择「删除」。已导出的副本需在保存位置单独删除。</p>
+        </details>
+      </section>
+      <section class="chapter" aria-labelledby="contact">
+        <h2 id="contact">联系折间</h2>
+        <p>使用问题、功能建议或隐私请求，都可以直接发邮件。</p>
+        <a class="mail" href="mailto:wz569366391@gmail.com">wz569366391@gmail.com</a>
+        <p class="note">报错时请写明 iPhone 型号、iOS 版本、折间版本和操作步骤。折间版本在「设置」→「关于」中。请先隐藏截图中的私人信息，无需附上原始照片或模型。</p>
+      </section>
+    </main>
+    <footer>© 2026 上海微趣网络科技有限公司</footer>
+  </div>
+</body>
+</html>
