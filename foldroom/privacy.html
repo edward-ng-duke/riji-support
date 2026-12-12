@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090b0f">
+  <meta name="description" content="折间在本机处理观看位置、照片草稿和三维模型。了解相机使用、数据留存、导出分享、删除方式和隐私联系方式。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>折间 · 隐私政策</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #090b0f;
+      --panel: #161920;
+      --text: #f7f9fc;
+      --body: #d4d9e2;
+      --hint: #afb8c5;
+      --green: #c9f56b;
+      --line: #353b46;
+      font: -apple-system-body;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--body);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.78;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+    a { color: var(--green); text-underline-offset: .22em; text-decoration-thickness: .06em }
+    a:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .wrap {
+      max-width: 48rem;
+      margin-inline: auto;
+      padding: 0 1.25rem 2rem;
+      padding-block: env(safe-area-inset-top) max(2rem, env(safe-area-inset-bottom));
+      padding-left: max(1.25rem, env(safe-area-inset-left));
+      padding-right: max(1.25rem, env(safe-area-inset-right));
+    }
+    header, nav, .brand { display: flex; align-items: center; flex-wrap: wrap }
+    header { justify-content: space-between; gap: .25rem 1rem; padding-block: .8rem; border-bottom: 1px solid var(--line) }
+    .brand { font-size: 1.18rem; font-weight: 750; color: var(--text); gap: .66rem }
+    .mark { position: relative; display: inline-block; width: 1.45em; height: 1.45em }
+    .mark::before, .mark::after {
+      content: "";
+      position: absolute;
+      border: .105em solid var(--green);
+      border-radius: .12em;
+      transform: skewY(-13deg);
+      width: .73em;
+      height: .78em;
+      left: 0;
+      top: .13em;
+    }
+    .mark::after { left: .51em; top: .38em; background: var(--ink) }
+    nav { gap: .2rem 1.15rem; font-size: .91rem }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--body); text-decoration: none }
+    nav [aria-current] { color: var(--green); box-shadow: inset 0 -2px var(--green); font-weight: 650 }
+    main { counter-reset: block }
+    .hero { padding-block: clamp(2rem, 7vw, 4rem) 1.65rem }
+    .eyebrow, .date { color: var(--green); font-size: .9rem; font-weight: 600; margin: 0 0 .75rem }
+    h1, h2, h3, strong, summary { color: var(--text) }
+    h1, h2, h3 { text-wrap: balance; letter-spacing: -.02em }
+    h1 { margin: 0; line-height: 1.22; font-size: clamp(2.25rem, 8.8vw, 3.25rem) }
+    .lead { font-size: 1.12rem; line-height: 1.65; margin: 1rem 0 0; max-width: 34em }
+    p, ul, ol { margin: .65rem 0 0 }
+    li + li { margin-top: .55rem }
+    ul, ol { padding-left: 1.5em }
+    li::marker { color: var(--green); font-weight: 700 }
+    h2 { margin: 0 0 .8rem; font-size: 1.37rem; line-height: 1.45 }
+    .panel { padding: clamp(1rem, 4vw, 1.55rem); border-radius: 1.15rem; background: var(--panel); border: 1px solid var(--line) }
+    .panel h2 { color: var(--green) }
+    .panel strong { font-weight: 650 }
+    section.chapter { padding-block: 1.7rem 1.85rem; border-bottom: 1px solid var(--line) }
+    .chapter h2 { display: flex; align-items: baseline; gap: .72rem }
+    .chapter h2::before {
+      counter-increment: block;
+      content: counter(block, decimal-leading-zero);
+      font-size: .81rem;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .06em;
+    }
+    details + details { border-top: 1px solid var(--line) }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75em;
+      min-height: 48px;
+      padding: .9rem 0;
+      cursor: pointer;
+      list-style: none;
+      font-size: 1.04rem;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+    summary::-webkit-details-marker { display: none }
+    summary::after {
+      content: "";
+      flex: 0 0 .48em;
+      width: .48em;
+      height: .48em;
+      border-right: .13em solid var(--green);
+      border-bottom: .13em solid var(--green);
+      margin-right: .4rem;
+      transform: rotate(45deg);
+    }
+    details[open] summary::after { transform: rotate(225deg) }
+    details[open] { padding-bottom: 1rem }
+    details p:first-of-type { margin-top: 0 }
+    .mail { display: inline-block; max-width: 100%; min-height: 44px; padding-block: .55rem; font-weight: 600; user-select: text; -webkit-user-select: text }
+    .note { font-size: .92rem; color: var(--hint) }
+    footer { padding-top: 1.5rem; font-size: .87rem; color: var(--hint); line-height: 1.65 }
+    @media (max-width: 375px) {
+      .wrap { padding-inline: 1rem }
+      nav { gap: 0 .85rem }
+    }
+    @media (forced-colors: active) {
+      nav [aria-current] { border-bottom: 2px solid LinkText }
+      summary::after { border-color: LinkText }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true"></span>折间</div>
+      <nav aria-label="折间帮助">
+        <a href="support.html">使用支持</a>
+        <a href="privacy.html" aria-current="page">隐私政策</a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <p class="date">生效日期　<time datetime="2026-12-13">2026 年 12 月 13 日</time></p>
+        <h1>隐私政策</h1>
+        <p class="lead">折间由上海微趣网络科技有限公司开发和运营。本政策说明你使用折间 iPhone 应用、访问支持页面或主动联系我们时，信息如何处理。</p>
+      </div>
+      <section class="panel" aria-labelledby="summary">
+        <h2 id="summary">你的作品由你保管</h2>
+        <p>折间无需账号。建模和观看位置估算在设备上完成。应用不会将你的照片、模型、追踪画面或眼位数据发送给开发者，不接入广告或第三方分析工具，不进行跨应用或网站跟踪。</p>
+        <p><strong>照片草稿和个人模型已排除在系统备份之外。</strong>换机或删除应用前，请先导出想保留的模型。我们没有可替你恢复的副本。</p>
+      </section>
+      <section class="chapter" aria-labelledby="view">
+        <h2 id="view">相机和观看位置</h2>
+        <p>眼睛追踪默认关闭。只有在你开启并允许访问相机后，折间才会使用前置相机和系统视觉框架，在设备内存中检测面部及眼部特征点，估算双眼相对屏幕的位置，实时调整展台透视和观看提示。</p>
+        <p>追踪画面、面部特征点和眼位数值不写入文件、不上传、不共享。我们不借此识别身份、建立人脸档案、投放广告或训练模型。应用会记住不同屏幕布局下的相机画面方向设置，以便下次正确显示。</p>
+        <p>进入角色库、创建、展台照预览、存储管理或切到后台时，追踪暂停。你可以在「设置」→「观看」关闭追踪，也可在系统设置中撤销折间的相机权限。不开启追踪仍然可以使用手势观看、导入文件和拍摄展台照。</p>
+      </section>
+      <section class="chapter" aria-labelledby="draft">
+        <h2 id="draft">建模照片和草稿</h2>
+        <p>点「创建」中的「拍摄」时，折间需要相机权限来拍摄静物，优先使用后置相机。你也可以使用系统的相册或文件选择器。折间只接收你选中的项目，无需读取整个相册，也不请求麦克风或定位权限。</p>
+        <p>照片副本、排列顺序、拍摄方式、名称、用于去重的文件摘要以及补拍提示保存在本机草稿中，供恢复编辑和建模使用。选入的照片会保留原有的方向和镜头等元数据，原文件也可能含有拍摄时间或位置。应用内拍摄的建模照片不会自动加入系统相册。</p>
+        <p>关闭面板或取消建模会保留已保存的草稿。对应作品在结果预览中确认使用或只保存后，折间会清理该照片草稿。你也可以到「更多」→「存储管理」选择「删除草稿」。删除草稿不会影响相册或文件中的原图，也不会删除已保存的模型。应用内直接拍摄的照片会随草稿一同删除。</p>
+      </section>
+      <section class="chapter" aria-labelledby="models">
+        <h2 id="models">个人模型与临时文件</h2>
+        <p>导入或生成的模型保存在「我的」，供预览、摆放、拍照和导出。模型记录包含名称、文件名、格式、创建时间、三角面数量和本地标识。材质和贴图会按需一同保存。某些贴图可能显示拍摄环境中的细节。</p>
+        <p>环绕拍摄会随模型保留一份本机重建报告，可能包含输入照片序号、相机相对于物体的姿态、覆盖程度和未匹配视角等信息，用于判断哪些角度需要补拍。它独立于照片草稿，导出模型时不附带这份报告。</p>
+        <p>个人模型会保留至你删除。在「换角色」→「我的」中长按模型并选择「删除」，可移除本机模型及相关材质、报告和缓存缩略图。折间在建模和导出期间会创建临时副本，任务或导出流程结束后清理。意外中断后，应用会在后续启动时尝试清理遗留的临时文件。</p>
+      </section>
+      <section class="chapter" aria-labelledby="settings">
+        <h2 id="settings">偏好、收藏和最近使用</h2>
+        <p>折间在本机保存观看及画面设置、引导状态、当前展品标识、收藏和最近使用记录。收藏可在角色库中逐项取消。最近使用最多保留 20 项，可在「更多」→「存储管理」中清空。清空最近使用不会删除模型或取消收藏。</p>
+        <p>折间会根据设备提供的屏幕尺寸、遮挡区、开合状态和角度调整布局，并依据低电量模式与热状态调整目标帧率。这些用途不涉及广告追踪。系统对偏好设置的备份由设备设置和系统规则决定。</p>
+      </section>
+      <section class="chapter" aria-labelledby="share">
+        <h2 id="share">保存、分享与外部服务</h2>
+        <p>展台快门生成的是渲染图像。照片先在内存中预览，只有你通过「保存或分享」选择去向时，系统才会保存或交付照片。若选择存入相册，系统可能请求添加照片的权限。导出模型时，由你选择文件保存位置。</p>
+        <p>请先检查图片、贴图、文件名及可能保留的原始元数据。你选择的照片图库、云盘、文件提供方、分享应用或收件人可能传输或保存相应内容。系统也可能联网获取你选中的云端原图。相关服务按各自政策处理数据。删除折间内的作品不会撤回分享，也不会删除外部副本。</p>
+      </section>
+      <section class="chapter" aria-labelledby="support">
+        <h2 id="support">邮件支持和页面访问</h2>
+        <p>只有你主动发送邮件时，支持团队才会收到你的发件地址、邮件内容和你添加的附件。我们仅用这些资料回复、排查问题或处理你的请求，在完成处理且无继续保留的必要时删除，法律另有要求的除外。请避免附上无关的个人信息。</p>
+        <p>本页面和支持页面不加载广告、分析脚本或远程字体。阅读应用内的离线页面无需向网站发起请求。通过网络访问由 GitHub Pages 托管的网页时，托管服务商可能依其隐私规则处理 IP 地址和访问日志，以提供服务和保障安全。</p>
+      </section>
+      <section class="chapter" aria-labelledby="contact">
+        <h2 id="contact">你的选择与联系方式</h2>
+        <p>你可以随时关闭可选功能、在系统中撤销权限、管理本机内容，或在导出需要的模型后删除应用及其数据。请在相册、文件或对应服务中另行管理已保存和分享的副本。</p>
+        <p>如需咨询、提出异议、请求访问、更正或删除你通过邮件提供的资料，请联系上海微趣网络科技有限公司。</p>
+        <a class="mail" href="mailto:wz569366391@gmail.com">wz569366391@gmail.com</a>
+        <p class="note">如数据处理方式发生变化，我们会更新政策并标明生效日期，依法需要另行同意时会先征得你的同意。</p>
+      </section>
+    </main>
+    <footer>© 2026 上海微趣网络科技有限公司</footer>
+  </div>
+</body>
+</html>
